@@ -5,21 +5,26 @@ import { getAppCheck } from "firebase-admin/app-check";
 
 export class FirebaseAuthVerifier implements AuthVerifier {
   private readonly enforceAppCheck: boolean;
+  private readonly checkRevoked: boolean;
 
   constructor(options: { projectId?: string; enforceAppCheck: boolean }) {
     this.enforceAppCheck = options.enforceAppCheck;
+    const hasServiceCreds = Boolean(process.env["GOOGLE_APPLICATION_CREDENTIALS"]);
+    const isEmulator = Boolean(process.env["FIREBASE_AUTH_EMULATOR_HOST"]);
+    // Revocation checks require privileged service-account creds; signature,
+    // issuer, audience, and expiry are ALWAYS verified using public JWKS certs.
+    this.checkRevoked = hasServiceCreds && !isEmulator;
+
     if (getApps().length === 0) {
       initializeApp({
         projectId: options.projectId,
-        credential: process.env["FIREBASE_AUTH_EMULATOR_HOST"]
-          ? undefined
-          : applicationDefault(),
+        credential: hasServiceCreds ? applicationDefault() : undefined,
       });
     }
   }
 
   async verifyIdToken(token: string): Promise<AuthenticatedUser> {
-    const decoded = await getAuth().verifyIdToken(token, true);
+    const decoded = await getAuth().verifyIdToken(token, this.checkRevoked);
     return {
       uid: decoded.uid,
       email: decoded.email ?? null,
