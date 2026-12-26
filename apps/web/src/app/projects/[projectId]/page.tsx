@@ -939,11 +939,11 @@ export default function ProjectWorkspacePage() {
             {project?.name ?? "Project"}
           </h1>
           {activeTab && (
-            <span className="hidden rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 lg:inline dark:bg-slate-800 dark:text-slate-300">
-              {activeTab.saveState === "saved" && `Saved · v${activeTab.version}`}
+            <span className="hidden w-[76px] shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-center text-[11px] font-medium text-slate-600 lg:inline-block dark:bg-slate-800 dark:text-slate-300">
+              {activeTab.saveState === "saved" && "Saved"}
               {activeTab.saveState === "unsaved" && "Unsaved"}
-              {activeTab.saveState === "saving" && "Saving..."}
-              {activeTab.saveState === "retrying" && "Offline — retrying..."}
+              {activeTab.saveState === "saving" && "Saving…"}
+              {activeTab.saveState === "retrying" && "Offline"}
               {activeTab.saveState === "conflict" && "Conflict"}
             </span>
           )}
@@ -953,7 +953,7 @@ export default function ProjectWorkspacePage() {
         <div
           role="group"
           aria-label="Toggle workspace windows"
-          className="hidden items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5 md:flex dark:border-slate-700 dark:bg-slate-950"
+          className="hidden shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5 md:flex dark:border-slate-700 dark:bg-slate-950"
         >
           {(
             [
@@ -983,12 +983,12 @@ export default function ProjectWorkspacePage() {
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setQuickOpen(true)}
             title="Quick file switcher (Ctrl/Cmd+P)"
-            className="hidden items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100 md:inline-flex dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="hidden shrink-0 items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 md:inline-flex dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             Quick open
@@ -1011,19 +1011,25 @@ export default function ProjectWorkspacePage() {
                 setAutoCompilePending(false);
               }
             }}
-            title="Automatically run fast draft PDF compiles after edits stop"
-            className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium transition ${
+            title="Automatically compile a draft PDF after edits stop"
+            className={`inline-flex h-8 w-[84px] shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-xs font-medium transition ${
               autoCompile
                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                 : "border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
             }`}
           >
             <Zap
-              className={`h-3.5 w-3.5 ${autoCompile ? "fill-emerald-500 text-emerald-500" : ""}`}
+              className={`h-3.5 w-3.5 shrink-0 ${
+                autoCompile
+                  ? autoCompilePending || isCompiling
+                    ? "animate-pulse fill-emerald-500 text-emerald-500"
+                    : "fill-emerald-500 text-emerald-500"
+                  : ""
+              }`}
               aria-hidden="true"
             />
             <span className="hidden sm:inline">
-              {autoCompile ? (autoCompilePending || isCompiling ? "Auto…" : "Auto") : "Auto off"}
+              {autoCompile ? "Auto" : "Auto off"}
             </span>
           </button>
 
@@ -1031,9 +1037,9 @@ export default function ProjectWorkspacePage() {
             <button
               type="button"
               onClick={() => void handleCancelCompile()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-red-500"
+              className="inline-flex h-8 w-[92px] shrink-0 items-center justify-center gap-1.5 rounded-md bg-red-600 px-3 text-xs font-medium text-white transition hover:bg-red-500"
             >
-              <Square className="h-3 w-3 fill-current" aria-hidden="true" />
+              <Square className="h-3 w-3 shrink-0 fill-current" aria-hidden="true" />
               Cancel
             </button>
           ) : (
@@ -1041,9 +1047,9 @@ export default function ProjectWorkspacePage() {
               type="button"
               onClick={() => void handleCompile("full", false)}
               title="Full Compile (Ctrl/Cmd+Enter)"
-              className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-500"
+              className="inline-flex h-8 w-[92px] shrink-0 items-center justify-center gap-1.5 rounded-md bg-emerald-600 px-3 text-xs font-medium text-white transition hover:bg-emerald-500"
             >
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Compile
             </button>
           )}
@@ -1061,12 +1067,14 @@ export default function ProjectWorkspacePage() {
               }
               aria-label="Export project as ZIP"
               title="Export ZIP"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
-          <ThemeToggle />
+          <div className="shrink-0">
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
