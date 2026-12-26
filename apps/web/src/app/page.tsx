@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo";
+import { EntryTransition } from "@/components/entry-transition";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { WEB_ENV } from "@/lib/env";
 
@@ -40,6 +41,7 @@ export default async function HomePage() {
   const apiStatus = await checkApiStatus();
 
   return (
+    <EntryTransition>
     <div className="relative min-h-screen overflow-x-clip bg-[#f6f8fb] text-slate-900 dark:bg-[#0d111a] dark:text-slate-100">
       {/* Ambient gradient glow matching the LT brand mark */}
       <div
@@ -91,10 +93,7 @@ export default async function HomePage() {
             {apiStatus.label} · AI-Native LaTeX Workspace
           </div>
 
-          <BrandLogo
-            variant="hero"
-            className="mb-8 w-full max-w-[340px] border border-slate-200/80 shadow-lg shadow-indigo-500/10 sm:max-w-[400px] dark:border-slate-800/80 dark:shadow-cyan-500/10"
-          />
+          <BrandLogo variant="hero" className="mb-8" />
 
           <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-white">
             Edit LaTeX visually.{" "}
@@ -262,5 +261,6 @@ export default async function HomePage() {
         </div>
       </footer>
     </div>
+    </EntryTransition>
   );
 }

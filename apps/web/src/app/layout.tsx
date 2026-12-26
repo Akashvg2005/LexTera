@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "LexTera — AI-Native LaTeX Workspace",
   description:
     "Create, edit, and compile LaTeX documents with a project-aware AI assistant.",
+  icons: {
+    icon: "/brand/logo-mark.png",
+    apple: "/brand/logo-mark.png",
+  },
 };
 
 export default function RootLayout({
