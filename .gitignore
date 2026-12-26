@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+out/
+*.log
+.env
+.env.local
+.env.*.local
+coverage/
+.turbo/
+.DS_Store
+Thumbs.db
+tmp/
+.tools/
+*.tsbuildinfo

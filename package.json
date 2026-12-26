@@ -1,0 +1,26 @@
+{
+  "name": "lextera",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LexTera - AI-native LaTeX workspace",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@lextera/shared && npm run build --workspace=@lextera/api && npm run build --workspace=@lextera/worker && npm run build --workspace=@lextera/web",
+    "build:backend": "npm run build --workspace=@lextera/shared && npm run build --workspace=@lextera/api && npm run build --workspace=@lextera/worker",
+    "typecheck": "npm run typecheck --workspace=@lextera/shared && npm run typecheck --workspace=@lextera/api && npm run typecheck --workspace=@lextera/worker && npm run typecheck --workspace=@lextera/web",
+    "test": "npm run test --workspace=@lextera/shared && npm run test --workspace=@lextera/api && npm run test --workspace=@lextera/worker",
+    "dev:api": "npm run dev --workspace=@lextera/api",
+    "dev:worker": "npm run dev --workspace=@lextera/worker",
+    "dev:web": "npm run dev --workspace=@lextera/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "typescript": "^5.8.2"
+  }
+}
