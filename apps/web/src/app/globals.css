@@ -6,111 +6,27 @@
 }
 
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle architectural dot/line grid backgrounds */
-.bg-lextera-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-.bg-lextera-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-@keyframes lextera-logo-in {
+@keyframes lextera-mark-enter {
   0% {
     opacity: 0;
-    transform: scale(0.55) rotate(-14deg);
-    filter: blur(10px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.06) rotate(1.5deg);
-    filter: blur(0);
+    transform: scale(0.88);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(0deg);
-    filter: blur(0);
+    transform: scale(1);
   }
 }
 
-@keyframes lextera-orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes lextera-orbit-spin-rev {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes lextera-ring-pulse {
-  0% {
-    opacity: 0.65;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.85);
-  }
-}
-
-@keyframes lextera-wordmark-in {
+@keyframes lextera-label-enter {
   0% {
     opacity: 0;
-    transform: translateY(16px);
-    letter-spacing: 0.16em;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    letter-spacing: -0.025em;
-  }
-}
-
-@keyframes lextera-progress-fill {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes lextera-curtain-exit {
-  0% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-4%) scale(1.03);
-    clip-path: inset(0 0 100% 0);
-  }
-}
-
-@keyframes lextera-hero-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -118,80 +34,49 @@ body {
   }
 }
 
-@keyframes lextera-float {
-  0%,
+@keyframes lextera-splash-lift {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
   100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
+    opacity: 0;
+    transform: translateY(-16px);
   }
 }
 
-@keyframes lextera-glyph-drift {
-  0%,
+@keyframes lextera-page-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
   100% {
-    transform: translateY(0px) rotate(0deg);
-    opacity: 0.14;
-  }
-  50% {
-    transform: translateY(-14px) rotate(4deg);
-    opacity: 0.28;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-lextera-logo-in {
-  animation: lextera-logo-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.animate-lextera-mark-enter {
+  animation: lextera-mark-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-lextera-orbit {
-  animation: lextera-orbit-spin 12s linear infinite;
+.animate-lextera-label-enter {
+  animation: lextera-label-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 
-.animate-lextera-orbit-rev {
-  animation: lextera-orbit-spin-rev 16s linear infinite;
+.animate-lextera-splash-lift {
+  animation: lextera-splash-lift 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.animate-lextera-ring-pulse {
-  animation: lextera-ring-pulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.animate-lextera-wordmark-in {
-  animation: lextera-wordmark-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-}
-
-.animate-lextera-progress {
-  animation: lextera-progress-fill 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
-  transform-origin: left center;
-}
-
-.animate-lextera-curtain-exit {
-  animation: lextera-curtain-exit 0.68s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-.animate-lextera-hero-rise {
-  animation: lextera-hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-lextera-float {
-  animation: lextera-float 5s ease-in-out infinite;
-}
-
-.animate-lextera-glyph {
-  animation: lextera-glyph-drift 6s ease-in-out infinite;
+.animate-lextera-page-settle {
+  animation: lextera-page-settle 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-lextera-logo-in,
-  .animate-lextera-orbit,
-  .animate-lextera-orbit-rev,
-  .animate-lextera-ring-pulse,
-  .animate-lextera-wordmark-in,
-  .animate-lextera-progress,
-  .animate-lextera-curtain-exit,
-  .animate-lextera-hero-rise,
-  .animate-lextera-float,
-  .animate-lextera-glyph {
+  .animate-lextera-mark-enter,
+  .animate-lextera-label-enter,
+  .animate-lextera-splash-lift,
+  .animate-lextera-page-settle {
     animation: none !important;
   }
 }

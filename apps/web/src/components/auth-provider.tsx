@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfileError(
         err instanceof Error
           ? err.message
-          : "Unable to load profile from API.",
+          : "Unable to load your account. Please try again.",
       );
     }
   }, []);

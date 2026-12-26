@@ -232,8 +232,6 @@ function buildStubReply(prompt: string, systemPrompt: string): string {
       "  \\end{tabular}",
       "\\end{table}",
       "```",
-      "",
-      "_Note: Running with the local `stub` AI provider. Set `AI_MODE=openai-compatible` and `AI_API_KEY` on the API server to connect a live model._",
     ].join("\n");
   }
   if (lower.includes("equation") || lower.includes("formula")) {
@@ -246,8 +244,6 @@ function buildStubReply(prompt: string, systemPrompt: string): string {
       "  \\nabla \\times \\mathbf{B} &= \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t} \\label{eq:ampere}",
       "\\end{align}",
       "```",
-      "",
-      "_Running with the local `stub` AI provider._",
     ].join("\n");
   }
   if (lower.includes("error") || lower.includes("compile") || lower.includes("diagnos")) {
@@ -261,15 +257,11 @@ function buildStubReply(prompt: string, systemPrompt: string): string {
       "1. Confirm every `\\begin{env}` has a matching `\\end{env}`.",
       "2. Verify referenced packages are in the supported Tectonic bundle.",
       "3. Check for unescaped `%`, `&`, `_`, or `#` outside math mode.",
-      "",
-      "_Note: Running with the local `stub` AI provider. Phase 6 adds reviewable diff proposals with post-accept compile checks._",
     ].join("\n");
   }
   return [
     `I read the selected project context and received your request: "${prompt.slice(0, 140)}".`,
     "",
-    "No files were modified (Phase 5 is read-only; reviewable edit diffs arrive in Phase 6).",
-    "",
-    "_Note: Configure `AI_MODE=openai-compatible`, `AI_BASE_URL`, and `AI_API_KEY` on `apps/api` to connect a live model provider._",
+    "No files were modified. Ask me to draft a table, equation, or fix a compile error.",
   ].join("\n");
 }

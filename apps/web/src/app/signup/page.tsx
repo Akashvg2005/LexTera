@@ -212,7 +212,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 transition hover:opacity-95 disabled:opacity-60"
+              className="w-full rounded-lg bg-[#2546d8] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d39b8] disabled:opacity-60"
             >
               {submitting ? "Creating account..." : "Create account with Email"}
             </button>
@@ -239,7 +239,7 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95 disabled:opacity-60"
+            className="w-full rounded-lg bg-[#2546d8] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d39b8] disabled:opacity-60"
           >
             {submitting ? "Creating profile..." : "Create local dev profile"}
           </button>

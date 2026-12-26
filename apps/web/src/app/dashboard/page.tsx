@@ -30,7 +30,6 @@ import {
 export default function DashboardPage() {
   const router = useRouter();
   const {
-    mode,
     loading,
     token,
     profile,
@@ -169,11 +168,6 @@ export default function DashboardPage() {
             <Link href="/dashboard" aria-label="LexTera dashboard">
               <BrandLogo variant="compact" />
             </Link>
-            {mode === "dev" && (
-              <span className="rounded-full border border-amber-400/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
-                Dev Auth
-              </span>
-            )}
           </div>
 
           <div className="flex items-center gap-3">

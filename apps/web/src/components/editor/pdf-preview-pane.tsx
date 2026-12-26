@@ -211,8 +211,8 @@ export function PdfPreviewPane({
             </p>
             <p className="mt-1 max-w-xs">
               {job?.errorCode === "WORKER_UNAVAILABLE"
-                ? "Start Docker Compose and apps/worker (QUEUE_MODE=redis) to run isolated Tectonic compiles."
-                : "Click Compile (Ctrl/Cmd+Enter) to generate a PDF snapshot."}
+                ? "Compilation is temporarily unavailable. Please try again shortly."
+                : "Click Compile to generate a PDF preview."}
             </p>
           </div>
         )}

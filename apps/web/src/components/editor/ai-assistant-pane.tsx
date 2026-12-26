@@ -385,10 +385,10 @@ export function AiAssistantPane({
             <div className="space-y-2">
               <p className="font-semibold">AI data notice</p>
               <p className="leading-relaxed">
-                When you send a prompt, selected excerpts of your project files,
-                outline, bibliography, and latest compile logs are processed
-                server-side by the configured AI provider. The assistant cannot
-                edit files automatically in Phase 5.
+                When you send a message, selected excerpts from your project
+                files, outline, references, and recent compile logs are shared
+                with our AI service to answer your question and propose edits.
+                Nothing changes until you accept.
               </p>
               <button
                 type="button"

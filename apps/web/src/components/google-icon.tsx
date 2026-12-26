@@ -50,9 +50,9 @@ export function formatAuthError(err: unknown): string {
     case "auth/popup-blocked":
       return "Popup blocked by browser. Allow popups for this site and try again.";
     case "auth/operation-not-allowed":
-      return "Enable Email/Password and Google sign-in in Firebase Console (Authentication → Sign-in method).";
+      return "This sign-in method is currently unavailable. Please try another option.";
     case "auth/unauthorized-domain":
-      return "Add this domain to Firebase Console → Authentication → Settings → Authorized domains.";
+      return "Sign-in is not yet enabled for this address. Please try again shortly.";
     case "auth/too-many-requests":
       return "Too many attempts. Please wait a minute and try again.";
     default:
