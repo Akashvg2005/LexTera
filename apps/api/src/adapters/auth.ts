@@ -16,10 +16,11 @@ export class FirebaseAuthVerifier implements AuthVerifier {
     this.checkRevoked = hasServiceCreds && !isEmulator;
 
     if (getApps().length === 0) {
-      initializeApp({
-        projectId: options.projectId,
-        credential: hasServiceCreds ? applicationDefault() : undefined,
-      });
+      initializeApp(
+        hasServiceCreds
+          ? { projectId: options.projectId, credential: applicationDefault() }
+          : { projectId: options.projectId },
+      );
     }
   }
 
